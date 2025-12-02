@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            style="-fx-background-color: linear-gradient(to bottom, #f5f5f5, #e6ecf5);">
+
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            <children>
+
+                <!-- Cabeçalho -->
+                <HBox spacing="10">
+                    <children>
+                        <Label text="Gerenciamento de Turmas"
+                               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                        <Label text="• Organização de turmas por curso, disciplina e professor"
+                               style="-fx-text-fill: #666666; -fx-font-size: 12px;"/>
+                    </children>
+                </HBox>
+
+                <Separator/>
+
+                <!-- Conteúdo principal: tabela + formulário -->
+                <SplitPane dividerPositions="0.55">
+                    <items>
+
+                        <!-- Lado esquerdo: tabela em um card -->
+                        <VBox spacing="10"
+                              style="-fx-background-color: white;
+                                     -fx-border-color: #d0d7e2;
+                                     -fx-border-radius: 8;
+                                     -fx-background-radius: 8;
+                                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+                            <children>
+
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Label text="Turmas cadastradas"
+                                               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                        <Label text="(filtro e ações serão implementados)"
+                                               style="-fx-text-fill: #888888; -fx-font-size: 11px;"/>
+                                    </children>
+                                </HBox>
+
+                                <HBox spacing="8">
+                                    <children>
+                                        <Label text="Pesquisar:"
+                                               style="-fx-font-size: 12px;"/>
+                                        <TextField promptText="Digite o código ou nome da turma..."/>
+                                    </children>
+                                </HBox>
+
+                                <TableView VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn text="ID" prefWidth="60"/>
+                                        <TableColumn text="Código" prefWidth="120"/>
+                                        <TableColumn text="Curso" prefWidth="180"/>
+                                        <TableColumn text="Disciplina" prefWidth="180"/>
+                                        <TableColumn text="Professor" prefWidth="160"/>
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </VBox>
+
+                        <!-- Lado direito: formulário em outro card -->
+                        <VBox spacing="15"
+                              style="-fx-background-color: white;
+                                     -fx-border-color: #d0d7e2;
+                                     -fx-border-radius: 8;
+                                     -fx-background-radius: 8;
+                                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+                            <padding>
+                                <Insets top="15" right="15" bottom="15" left="15"/>
+                            </padding>
+                            <children>
+
+                                <Label text="Detalhes da Turma"
+                                       style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                                <GridPane hgap="10" vgap="10">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="30"/>
+                                        <ColumnConstraints percentWidth="70"/>
+                                    </columnConstraints>
+                                    <children>
+                                        <Label text="Código:"
+                                               GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                        <TextField promptText="Ex: TSI-2025-01"
+                                                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                        <Label text="Curso:"
+                                               GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                        <ComboBox promptText="Selecione o curso"
+                                                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                        <Label text="Disciplina:"
+                                               GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                        <ComboBox promptText="Selecione a disciplina"
+                                                  GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                        <Label text="Professor:"
+                                               GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                        <ComboBox promptText="Selecione o professor"
+                                                  GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                    </children>
+                                </GridPane>
+
+                                <Separator/>
+
+                                <HBox spacing="10" alignment="CENTER_RIGHT">
+                                    <children>
+                                        <Button text="Novo"/>
+                                        <Button text="Salvar"
+                                                style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+                                        <Button text="Excluir"
+                                                style="-fx-background-color: #f44336; -fx-text-fill: white;"/>
+                                        <Button text="Cancelar"/>
+                                    </children>
+                                </HBox>
+
+                            </children>
+                        </VBox>
+
+                    </items>
+                </SplitPane>
+
+            </children>
+        </VBox>
+    </center>
+
+</BorderPane>

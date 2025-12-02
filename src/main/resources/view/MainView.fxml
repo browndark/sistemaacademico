@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.universidade.crud.controller.MainController"
+            style="-fx-background-color: linear-gradient(to bottom, #f5f5f5, #e6ecf5);">
+
+    <!-- Barra de menus + cabeçalho -->
+    <top>
+        <VBox spacing="0">
+            <children>
+                <MenuBar>
+                    <menus>
+                        <Menu text="Cadastros">
+                            <items>
+                                <MenuItem text="Cursos"       onAction="#abrirCursos"/>
+                                <MenuItem text="Disciplinas"  onAction="#abrirDisciplinas"/>
+                                <MenuItem text="Professores"  onAction="#abrirProfessores"/>
+                                <MenuItem text="Turmas"       onAction="#abrirTurmas"/>
+                            </items>
+                        </Menu>
+                        <Menu text="Ajuda">
+                            <items>
+                                <MenuItem text="Sobre o sistema"/>
+                            </items>
+                        </Menu>
+                    </menus>
+                </MenuBar>
+
+                <!-- Cabeçalho abaixo do menu -->
+                <HBox spacing="10"
+                      style="-fx-background-color: #ffffff;
+                             -fx-border-color: #d0d7e2 transparent #d0d7e2 transparent;">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <children>
+                        <VBox spacing="2">
+                            <children>
+                                <Label text="Sistema Acadêmico"
+                                       style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                                <Label text="Gerenciamento de cursos, disciplinas, professores e turmas"
+                                       style="-fx-text-fill: #666666; -fx-font-size: 12px;"/>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <!-- Área central onde as telas são carregadas -->
+    <center>
+        <StackPane fx:id="conteudoCentro">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+            <children>
+                <BorderPane
+                        style="-fx-background-color: white;
+                               -fx-border-color: #d0d7e2;
+                               -fx-border-radius: 10;
+                               -fx-background-radius: 10;
+                               -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 15, 0, 0, 3);">
+                    <center>
+                        <VBox spacing="10" alignment="CENTER">
+                            <children>
+                                <Label text="Bem-vindo ao Sistema Acadêmico"
+                                       style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+                                <Label text="Use o menu 'Cadastros' acima para acessar as funcionalidades."
+                                       style="-fx-text-fill: #777777; -fx-font-size: 12px;"/>
+                            </children>
+                        </VBox>
+                    </center>
+                </BorderPane>
+            </children>
+        </StackPane>
+    </center>
+
+    <!-- Barra de status inferior -->
+    <bottom>
+        <HBox spacing="10"
+              style="-fx-background-color: #ffffff;
+                     -fx-border-color: #d0d7e2 transparent transparent transparent;">
+            <padding>
+                <Insets top="6" right="6" bottom="6" left="6"/>
+            </padding>
+            <children>
+                <Label text="Pronto"
+                       style="-fx-text-fill: #666666; -fx-font-size: 11px;"/>
+            </children>
+        </HBox>
+    </bottom>
+
+</BorderPane>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd"
+             version="3.1">
+
+    <persistence-unit name="sistemaPU" transaction-type="RESOURCE_LOCAL">
+        <!-- Implementação JPA: Hibernate -->
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <properties>
+            <!-- CONFIG POSTGRES -->
+            <property name="jakarta.persistence.jdbc.driver"
+                      value="org.postgresql.Driver"/>
+
+            <!-- Seu banco criado no pgAdmin -->
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:postgresql://localhost:5432/sistema_academico"/>
+
+            <!-- Usuário e senha do PostgreSQL -->
+            <property name="jakarta.persistence.jdbc.user"
+                      value="postgres"/>
+            <property name="jakarta.persistence.jdbc.password"
+                      value="postgres"/>
+
+            <!-- Hibernate -->
+            <property name="hibernate.dialect"
+                      value="org.hibernate.dialect.PostgreSQLDialect"/>
+            <property name="hibernate.hbm2ddl.auto"
+                      value="update"/> <!-- Ou 'create' se for a primeira vez -->
+            <property name="hibernate.show_sql"
+                      value="true"/>
+            <property name="hibernate.format_sql"
+                      value="true"/>
+
+            <!-- Desabilitar o cache de segundo nível, se necessário -->
+            <property name="hibernate.cache.use_second_level_cache"
+                      value="false"/>
+
+            <!-- Definir o modo de transação -->
+            <property name="hibernate.transaction.coordinator_class"
+                      value="org.hibernate.resource.transaction.backend.jta.JtaTransactionFactory"/>
+        </properties>
+    </persistence-unit>
+
+</persistence>

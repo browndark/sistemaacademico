@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/set-java-env.bat">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/set-java-env.bat" />
+              <option name="originalContent" value="@echo off&#10;:: Ajuste o caminho para seu JDK (entre aspas evitam problemas com espaços)&#10;set &quot;JAVA_HOME=C:\Program Files\Java\jdk-11.0.19&quot;&#10;set &quot;PATH=%JAVA_HOME%\bin;%PATH%&quot;&#10;echo JAVA_HOME=%JAVA_HOME%&#10;echo --------------------------&#10;java -version&#10;javac -version&#10;echo --------------------------" />
+              <option name="updatedContent" value="@echo off&#10;:: Ajuste o caminho para seu JDK (entre aspas evitam problemas com espaços)&#10;set &quot;JAVA_HOME=C:\Program Files\Java\jdk-11.0.19&quot;&#10;set &quot;PATH=%JAVA_HOME%\bin;%PATH%&quot;&#10;echo JAVA_HOME=%JAVA_HOME%&#10;echo --------------------------&#10;java -version&#10;javac -version&#10;echo --------------------------" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
